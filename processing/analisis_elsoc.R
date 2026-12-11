@@ -46,7 +46,7 @@ list_fits <- function(x, dependents = NULL, data = elsoc) {
   } else {
     purrr::map(
       dependents,
-      ~ estimate_riclpm(text_riclpm(x, .x, get_waves(x, .x, data)))
+      ~ estimate_riclpm(text_riclpm_v2(x, .x, get_waves(x, .x, data), inv_preds = c("m0_edad_w01", "m0_sexo_w01", "m01_w01"), constrain = TRUE))
     ) %>%
       set_names(paste0("fit", seq_along(dependents)))
   }
@@ -84,7 +84,7 @@ write_xlsx(list(
   "JUST DIST PENSIONES" = tab_d02_01,
   "JUST DIST EDUC" = tab_d02_02,
   "JUST DIST SALUD" = tab_d02_03
-), "output/riclpm_democracy_inequality.xlsx")
+), "output/riclpm_democracy_inequality_controls_constrained.xlsx")
 
 # Check
 
