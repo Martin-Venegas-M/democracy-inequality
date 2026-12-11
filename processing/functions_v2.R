@@ -51,38 +51,38 @@ create.text.object <- function(varx, vary, waves) {
   )
 
   b1 <- paste(
-    paste0("dep", wmf, " ~ dep", wml, " + indep", wml, collapse = "\n"),
+    paste0("dep", wmf, " ~ dep", wml, " + indep", wml, "+ m0_sexo_w01 + m0_edad_w01", collapse = "\n"),
     paste0("indep", wmf, " ~ indep", wml, collapse = "\n"),
     sep = "\n"
   )
 
   b2 <- paste(
-    paste0("dep", wmf, " ~ a*dep", wml, " + b*indep", wml, collapse = "\n"),
+    paste0("dep", wmf, " ~ a*dep", wml, " + b*indep", wml, "+ m0_sexo_w01 + m0_edad_w01", collapse = "\n"),
     paste0("indep", wmf, " ~ d*indep", wml, collapse = "\n"),
     sep = "\n"
   )
 
   c1 <- paste(
     paste0("dep", wmf, " ~ dep", wml, collapse = "\n"),
-    paste0("indep", wmf, " ~ dep", wml, " + indep", wml, collapse = "\n"),
+    paste0("indep", wmf, " ~ dep", wml, " + indep", wml, "+ m0_sexo_w01 + m0_edad_w01", collapse = "\n"),
     sep = "\n"
   )
 
   c2 <- paste(
     paste0("dep", wmf, " ~ a*dep", wml, collapse = "\n"),
-    paste0("indep", wmf, " ~ c*dep", wml, " + d*indep", wml, collapse = "\n"),
+    paste0("indep", wmf, " ~ c*dep", wml, " + d*indep", wml, "+ m0_sexo_w01 + m0_edad_w01", collapse = "\n"),
     sep = "\n"
   )
 
   d1 <- paste(
-    paste0("dep", wmf, " ~ dep", wml, " + indep", wml, collapse = "\n"),
-    paste0("indep", wmf, " ~ dep", wml, " + indep", wml, collapse = "\n"),
+    paste0("dep", wmf, " ~ dep", wml, " + indep", wml, "+ m0_sexo_w01 + m0_edad_w01", collapse = "\n"),
+    paste0("indep", wmf, " ~ dep", wml, " + indep", wml, "+ m0_sexo_w01 + m0_edad_w01", collapse = "\n"),
     sep = "\n"
   )
 
   d2 <- paste(
-    paste0("dep", wmf, " ~ a*dep", wml, " + b*indep", wml, collapse = "\n"),
-    paste0("indep", wmf, " ~ c*dep", wml, " + d*indep", wml, collapse = "\n"),
+    paste0("dep", wmf, " ~ a*dep", wml, " + b*indep", wml, "+ m0_sexo_w01 + m0_edad_w01", collapse = "\n"),
+    paste0("indep", wmf, " ~ c*dep", wml, " + d*indep", wml, "+ m0_sexo_w01 + m0_edad_w01", collapse = "\n"),
     sep = "\n"
   )
 
